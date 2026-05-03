@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanaya — Art Islamique Moderne</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FAF8F4;
+    --choco: #3D2314;
+    --choco-light: #6B3F28;
+    --rose: #C4879A;
+    --rose-light: #E8C5D0;
+    --taupe: #C9B8B0;
+    --olive: #4A5240;
+    --olive-light: #7A8870;
+    --burgundy: #7D2E3E;
+    --sand: #D4C4A8;
+    --font-serif: 'Cormorant Garamond', serif;
+    --font-sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--choco);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--choco);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-follower {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, opacity 0.2s;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 48px;
+    mix-blend-mode: multiply;
+  }
+  .nav-logo {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--choco);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--choco);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cart {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--choco);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+  }
+  .nav-cart:hover { opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 120px 64px 80px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(72px, 8vw, 120px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--choco);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero-subtitle {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--choco);
+    opacity: 0;
+    max-width: 320px;
+    animation: fadeUp 1s ease 0.7s forwards;
+    margin-bottom: 56px;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--choco);
+    text-decoration: none;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+    transition: gap 0.3s;
+  }
+  .hero-cta:hover { gap: 28px; }
+  .hero-cta-line {
+    width: 40px;
+    height: 1px;
+    background: var(--choco);
+    transition: width 0.3s;
+  }
+  .hero-cta:hover .hero-cta-line { width: 60px; }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: fadeIn 1.5s ease 0.2s forwards;
+  }
+  .hero-image-bg {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #E8DDD0 0%, #C9B8B0 40%, #A89080 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-artwork {
+    width: 70%;
+    max-width: 400px;
+    aspect-ratio: 3/4;
+    background: white;
+    box-shadow: 24px 32px 80px rgba(61,35,20,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transform: rotate(-2deg);
+  }
+  .hero-artwork-inner {
+    width: 85%; height: 85%;
+    background: linear-gradient(160deg, #EEE8DE 0%, #D4C4A8 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px;
+    text-align: center;
+  }
+  .arabic-text-hero {
+    font-size: 52px;
+    line-height: 1.2;
+    color: #5B3A6A;
+    opacity: 0.85;
+  }
+  .arabic-sub {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--choco-light);
+    opacity: 0.7;
+    font-style: italic;
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeIn 1s ease 1.5s forwards;
+    z-index: 10;
+  }
+  .hero-scroll span {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--choco);
+    opacity: 0.5;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: var(--choco);
+    opacity: 0.3;
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    overflow: hidden;
+    border-top: 1px solid rgba(61,35,20,0.1);
+    border-bottom: 1px solid rgba(61,35,20,0.1);
+    padding: 20px 0;
+    background: var(--choco);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 64px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--cream);
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    color: var(--rose);
+    opacity: 1;
+  }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+  }
+  .about-image-col {
+    background: var(--taupe);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+  }
+  .about-collage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 48px;
+    width: 100%;
+    max-width: 480px;
+  }
+  .collage-card {
+    aspect-ratio: 3/4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .collage-card:nth-child(1) { background: #E8E0D8; margin-top: 32px; }
+  .collage-card:nth-child(2) { background: #D4C4A8; }
+  .collage-card:nth-child(3) { background: #C4879A; opacity: 0.8; }
+  .collage-card:nth-child(4) { background: #4A5240; margin-top: -32px; }
+  .collage-card:nth-child(4) span { color: var(--cream); font-size: 20px; }
+
+  .about-text-col {
+    padding: 100px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 24px;
+  }
+  .about-title {
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 4vw, 64px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--choco);
+    margin-bottom: 32px;
+  }
+  .about-title em { font-style: italic; color: var(--olive); }
+  .about-body {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--choco);
+    opacity: 0.7;
+    max-width: 380px;
+    margin-bottom: 48px;
+  }
+  .about-stat {
+    display: flex;
+    gap: 48px;
+    border-top: 1px solid rgba(61,35,20,0.1);
+    padding-top: 40px;
+  }
+  .stat-item {}
+  .stat-num {
+    font-family: var(--font-serif);
+    font-size: 48px;
+    font-weight: 300;
+    color: var(--choco);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  /* SHOP SECTION */
+  .shop-section {
+    padding: 120px 48px;
+    background: var(--warm-white);
+  }
+  .shop-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 80px;
+  }
+  .shop-title {
+    font-family: var(--font-serif);
+    font-size: clamp(48px, 5vw, 80px);
+    font-weight: 300;
+    line-height: 0.95;
+    color: var(--choco);
+  }
+  .shop-title em { font-style: italic; color: var(--rose); }
+  .view-all {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--choco);
+    text-decoration: none;
+    opacity: 0.6;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: opacity 0.2s, gap 0.3s;
+    white-space: nowrap;
+    margin-bottom: 8px;
+  }
+  .view-all:hover { opacity: 1; gap: 20px; }
+
+  /* MASONRY GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .product-card {
+    cursor: pointer;
+    group: true;
+  }
+  .product-image {
+    width: 100%;
+    background: var(--sand);
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .product-card:nth-child(1) .product-image { aspect-ratio: 3/4; }
+  .product-card:nth-child(2) .product-image { aspect-ratio: 4/5; margin-top: 48px; }
+  .product-card:nth-child(3) .product-image { aspect-ratio: 2/3; }
+  .product-card:nth-child(4) .product-image { aspect-ratio: 4/3; }
+  .product-card:nth-child(5) .product-image { aspect-ratio: 3/4; margin-top: -48px; }
+  .product-card:nth-child(6) .product-image { aspect-ratio: 1/1; }
+
+  .product-artwork {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    transition: transform 0.5s ease;
+    padding: 24px;
+    text-align: center;
+  }
+  .product-card:hover .product-artwork { transform: scale(1.04); }
+
+  .product-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(61,35,20,0);
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-card:hover .product-overlay { background: rgba(61,35,20,0.06); }
+  .product-add {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s;
+    background: var(--cream);
+    color: var(--choco);
+    border: none;
+    padding: 12px 24px;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .product-card:hover .product-add {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .product-info { padding: 0 4px; }
+  .product-name {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--choco);
+    margin-bottom: 6px;
+  }
+  .product-desc {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--choco);
+    opacity: 0.5;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .product-price {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--choco);
+  }
+
+  /* PRODUCT BACKGROUNDS */
+  .bg-blue-floral { background: linear-gradient(135deg, #EEF0F8 0%, #C5CCE8 100%); }
+  .bg-cream-warm { background: linear-gradient(135deg, #F5EEE4 0%, #E0D0BB 100%); }
+  .bg-rose-soft { background: linear-gradient(135deg, #F5EAE8 0%, #E8C4C0 100%); }
+  .bg-olive-muted { background: linear-gradient(135deg, #E8EBE4 0%, #C8D0C0 100%); }
+  .bg-burg { background: linear-gradient(135deg, #EEE0E4 0%, #D4B0B8 100%); }
+  .bg-taupe { background: linear-gradient(135deg, #F0EAE4 0%, #D8CCBC 100%); }
+
+  /* EDITORIAL STRIP */
+  .editorial {
+    min-height: 70vh;
+    background: var(--choco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 80px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .editorial-bg-text {
+    position: absolute;
+    font-family: var(--font-serif);
+    font-size: 280px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    user-select: none;
+  }
+  .editorial-content { position: relative; z-index: 2; max-width: 800px; }
+  .editorial-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(32px, 4vw, 56px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.4;
+    margin-bottom: 32px;
+  }
+  .editorial-quote em { color: var(--rose-light); font-style: normal; }
+  .editorial-source {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    opacity: 0.6;
+  }
+
+  /* COLLECTION BANNER */
+  .collection-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    min-height: 60vh;
+  }
+  .col-panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 40px;
+    min-height: 400px;
+    cursor: pointer;
+  }
+  .col-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(61,35,20,0.6) 0%, transparent 60%);
+    transition: opacity 0.3s;
+  }
+  .col-panel:hover::after { opacity: 0.8; }
+  .col-panel:nth-child(1) { background: linear-gradient(160deg, #C5CCE8 0%, #8E97CC 100%); }
+  .col-panel:nth-child(2) { background: linear-gradient(160deg, #E8DFCF 0%, #C8B898 100%); }
+  .col-panel:nth-child(3) { background: linear-gradient(160deg, #D4A8B8 0%, #A87888 100%); }
+  .col-content { position: relative; z-index: 2; }
+  .col-name {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .col-count {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+  }
+
+  /* NEWSLETTER */
+  .newsletter {
+    padding: 100px 80px;
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .newsletter-title {
+    font-family: var(--font-serif);
+    font-size: clamp(40px, 4vw, 64px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--choco);
+  }
+  .newsletter-title em { font-style: italic; color: var(--rose); }
+  .newsletter-body {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--choco);
+    opacity: 0.6;
+    margin-bottom: 40px;
+  }
+  .newsletter-form {
+    display: flex;
+    border-bottom: 1px solid rgba(61,35,20,0.3);
+    padding-bottom: 16px;
+    gap: 16px;
+    align-items: center;
+  }
+  .newsletter-form input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--choco);
+    font-weight: 300;
+  }
+  .newsletter-form input::placeholder { opacity: 0.4; }
+  .newsletter-form button {
+    background: none;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--choco);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .newsletter-form button:hover { color: var(--rose); }
+
+  /* FOOTER */
+  footer {
+    background: var(--choco);
+    color: var(--cream);
+    padding: 80px;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 80px;
+  }
+  .footer-brand {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+  .footer-tagline {
+    font-size: 13px;
+    line-height: 1.8;
+    opacity: 0.5;
+    max-width: 260px;
+  }
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    font-size: 13px;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .footer-links a:hover { opacity: 1; }
+  .footer-bottom {
+    border-top: 1px solid rgba(245,240,232,0.1);
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy { font-size: 11px; opacity: 0.3; letter-spacing: 0.1em; }
+  .footer-social { display: flex; gap: 24px; }
+  .footer-social a {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.4;
+    transition: opacity 0.2s;
+  }
+  .footer-social a:hover { opacity: 1; }
+
+  /* CART DRAWER */
+  .cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(61,35,20,0.4);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    backdrop-filter: blur(4px);
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-drawer {
+    position: fixed;
+    top: 0; right: 0; bottom: 0;
+    width: 420px;
+    background: var(--warm-white);
+    z-index: 201;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94);
+    display: flex;
+    flex-direction: column;
+  }
+  .cart-drawer.open { transform: translateX(0); }
+  .cart-header {
+    padding: 40px;
+    border-bottom: 1px solid rgba(61,35,20,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cart-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 300;
+  }
+  .cart-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--choco);
+    opacity: 0.5;
+    line-height: 1;
+    transition: opacity 0.2s;
+  }
+  .cart-close:hover { opacity: 1; }
+  .cart-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 40px;
+  }
+  .cart-empty {
+    text-align: center;
+    padding: 60px 0;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-style: italic;
+    opacity: 0.4;
+  }
+  .cart-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(61,35,20,0.08);
+    animation: fadeIn 0.3s ease;
+  }
+  .cart-item-img {
+    width: 80px;
+    height: 100px;
+    background: var(--sand);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-name {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .cart-item-size {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    margin-bottom: 12px;
+  }
+  .cart-item-price {
+    font-family: var(--font-serif);
+    font-size: 18px;
+  }
+  .cart-item-remove {
+    background: none;
+    border: none;
+    opacity: 0.3;
+    cursor: pointer;
+    font-size: 18px;
+    color: var(--choco);
+    align-self: flex-start;
+    transition: opacity 0.2s;
+    line-height: 1;
+  }
+  .cart-item-remove:hover { opacity: 0.8; }
+  .cart-footer {
+    padding: 40px;
+    border-top: 1px solid rgba(61,35,20,0.08);
+  }
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+  }
+  .cart-total-label { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; }
+  .cart-total-amount { font-family: var(--font-serif); font-size: 28px; font-weight: 300; }
+  .cart-checkout {
+    width: 100%;
+    background: var(--choco);
+    color: var(--cream);
+    border: none;
+    padding: 18px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .cart-checkout:hover { background: var(--choco-light); }
+  .cart-checkout:active { transform: scale(0.99); }
+
+  /* MOBILE NAV */
+  .menu-toggle { display: none; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { transform: scaleY(1); opacity: 0.3; }
+    50% { transform: scaleY(1.5); opacity: 0.6; }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 24px 24px; }
+    .nav-links { display: none; }
+    .menu-toggle { display: block; background: none; border: none; color: var(--choco); font-size: 20px; cursor: pointer; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 120px 32px 80px; }
+    .about-strip { grid-template-columns: 1fr; }
+    .about-collage { display: none; }
+    .about-text-col { padding: 64px 32px; }
+    .product-grid { grid-template-columns: 1fr 1fr; }
+    .collection-banner { grid-template-columns: 1fr; }
+    .newsletter { grid-template-columns: 1fr; gap: 40px; padding: 64px 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer { padding: 48px 32px; }
+    .shop-section { padding: 80px 24px; }
+    .cart-drawer { width: 100%; }
+    .editorial { padding: 80px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<!-- CART OVERLAY -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <span class="cart-title">Panier</span>
+    <button class="cart-close" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-body" id="cart-body">
+    <p class="cart-empty">Votre panier est vide</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span class="cart-total-label">Total</span>
+      <span class="cart-total-amount" id="cart-total">0 €</span>
+    </div>
+    <button class="cart-checkout">Commander — Paiement sécurisé</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Nanaya</a>
+  <ul class="nav-links">
+    <li><a href="#shop">Boutique</a></li>
+    <li><a href="#collections">Collections</a></li>
+    <li><a href="#about">À Propos</a></li>
+  </ul>
+  <button class="nav-cart" onclick="toggleCart()">Panier (<span id="cart-count">0</span>)</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Art islamique contemporain</p>
+    <h1 class="hero-title">L'art<br>qui <em>élève</em><br>l'âme.</h1>
+    <p class="hero-subtitle">Des tableaux décoratifs pensés pour sublimer votre intérieur et nourrir votre spiritualité.</p>
+    <a href="#shop" class="hero-cta">
+      <span class="hero-cta-line"></span>
+      Découvrir la collection
+    </a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-image-wrap">
+      <div class="hero-image-bg">
+        <div class="hero-artwork">
+          <div class="hero-artwork-inner">
+            <div class="arabic-text-hero">الحمد لله</div>
+            <p class="arabic-sub">Alhamdulillah</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Alhamdulillah <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Bismillah <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Soubhanallah <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Tawakkul <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Nanaya Studio <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Art & Spiritualité <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Alhamdulillah <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Bismillah <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Soubhanallah <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Tawakkul <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Nanaya Studio <span class="marquee-dot">✦</span></span>
+    <span class="marquee-item">Art & Spiritualité <span class="marquee-dot">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-strip" id="about">
+  <div class="about-image-col">
+    <div class="about-collage">
+      <div class="collage-card bg-blue-floral"><span style="font-size:40px">الحمد لله</span></div>
+      <div class="collage-card bg-cream-warm"><span style="font-size:36px; color: #3D2314; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px;">Bismillah</span></div>
+      <div class="collage-card"><span style="font-size:36px">سُبْحَانَ اللَّه</span></div>
+      <div class="collage-card"><span style="color: #F5F0E8; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 16px;">Nanaya</span></div>
+    </div>
+  </div>
+  <div class="about-text-col">
+    <p class="section-label reveal">Notre histoire</p>
+    <h2 class="about-title reveal reveal-delay-1">L'art comme<br><em>rappel</em> quotidien.</h2>
+    <p class="about-body reveal reveal-delay-2">Nanaya est née d'une conviction simple : la beauté et la spiritualité ne font qu'un. Chaque tableau est conçu pour transformer votre espace en un lieu de paix, de mémoire et de gratitude.</p>
+    <div class="about-stat reveal reveal-delay-3">
+      <div class="stat-item">
+        <div class="stat-num">24+</div>
+        <div class="stat-label">Créations</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Collections</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Fait avec amour</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="shop-section" id="shop">
+  <div class="shop-header">
+    <h2 class="shop-title reveal">La<br><em>collection</em></h2>
+    <a href="#" class="view-all reveal">Tout voir →</a>
+  </div>
+
+  <div class="product-grid">
+
+    <div class="product-card reveal" onclick="addToCart('Alhamdulillah Floral', 29)">
+      <div class="product-image bg-blue-floral">
+        <div class="product-artwork">الحمد لله</div>
+        <div class="product-overlay">
+          <button class="product-add">Ajouter au panier</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Alhamdulillah Floral</h3>
+        <p class="product-desc">Calligraphie · Bleu & Blanc</p>
+        <p class="product-price">29 €</p>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" onclick="addToCart('Soubhanallah Moderne', 24)">
+      <div class="product-image bg-cream-warm">
+        <div class="product-artwork" style="font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: #3D2314; flex-direction: column; gap: 8px;">
+          <span style="font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5; font-style: normal;">Soubhanallah</span>
+          <span style="font-size: 20px;">سُبْحَانَ اللَّه</span>
+        </div>
+        <div class="product-overlay">
+          <button class="product-add">Ajouter au panier</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Soubhanallah Moderne</h3>
+        <p class="product-desc">Typographie · Beige & Brun</p>
+        <p class="product-price">24 €</p>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2" onclick="addToCart('Bismillah Bold', 22)">
+      <div class="product-image bg-burg" style="background: linear-gradient(135deg, #C47080 0%, #8B3040 100%);">
+        <div class="product-artwork" style="font-size: 18px; letter-spacing: 0.1em; color: #F5EAE8; font-family: 'DM Sans'; font-weight: 300; text-align: center; flex-direction: column; gap: 4px;">
+          <span style="font-size: 64px; font-weight: 500; line-height: 1; color: #F0D0D8; letter-spacing: -0.02em;">BIS<br>MIL<br>LAH</span>
+        </div>
+        <div class="product-overlay">
+          <button class="product-add">Ajouter au panier</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Bismillah Bold</h3>
+        <p class="product-desc">Graphique · Burgundy</p>
+        <p class="product-price">22 €</p>
+      </div>
+    </div>
+
+    <div class="product-card reveal" onclick="addToCart('Verset du Coran', 34)">
+      <div class="product-image bg-olive-muted" style="background: linear-gradient(135deg, #D8DDD0 0%, #A0A898 100%);">
+        <div class="product-artwork" style="flex-direction: column; gap: 16px; padding: 32px;">
+          <p style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: #3D4030; opacity: 0.6; font-family: 'DM Sans';">Coran 2:153</p>
+          <p style="font-size: 18px; color: #3D4030; text-align: center; line-height: 1.6;">إِنَّ اللَّهَ مَعَ الصَّابِرِينَ</p>
+          <p style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: #3D4030; opacity: 0.7; text-align: center;">Allah est avec les patients.</p>
+        </div>
+        <div class="product-overlay">
+          <button class="product-add">Ajouter au panier</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Verset du Coran</h3>
+        <p class="product-desc">Bilingue · Olive & Crème</p>
+        <p class="product-price">34 €</p>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-1" onclick="addToCart('Tawakkul Tapis', 28)">
+      <div class="product-image" style="background: linear-gradient(135deg, #E8C8D0 0%, #C89098 100%);">
+        <div class="product-artwork" style="flex-direction: column; gap: 8px;">
+          <span style="font-size: 36px; color: #7D2E3E;">تَوَكُّل</span>
+          <span style="font-family: 'DM Sans'; font-size: 14px; letter-spacing: 0.15em; color: #7D2E3E; opacity: 0.8; text-transform: lowercase;">tawakkul</span>
+        </div>
+        <div class="product-overlay">
+          <button class="product-add">Ajouter au panier</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Tawakkul</h3>
+        <p class="product-desc">Calligraphie · Rose & Bordeaux</p>
+        <p class="product-price">28 €</p>
+      </div>
+    </div>
+
+    <div class="product-card reveal reveal-delay-2" onclick="addToCart('Allah Akbar Corail', 26)">
+      <div class="product-image bg-taupe">
+        <div class="product-artwork" style="flex-direction: column; gap: 12px; padding: 32px;">
+          <span style="font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: #3D2314; font-style: italic; letter-spacing: -0.01em;">Allahou akbar</span>
+          <span style="font-size: 20px; color: #3D2314; opacity: 0.7;">اللَّهُ أَكْبَرُ</span>
+        </div>
+        <div class="product-overlay">
+          <button class="product-add">Ajouter au panier</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">Allahou Akbar</h3>
+        <p class="product-desc">Éditorial · Beige & Taupe</p>
+        <p class="product-price">26 €</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDITORIAL QUOTE -->
+<section class="editorial">
+  <p class="editorial-bg-text">Nanaya</p>
+  <div class="editorial-content">
+    <blockquote class="editorial-quote">
+      « Et il est avec vous <em>où que vous soyez.</em> »
+    </blockquote>
+    <p class="editorial-source">Coran · Sourate 57, Verset 4</p>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collection-banner" id="collections">
+  <div class="col-panel">
+    <div class="col-content">
+      <p class="col-name">Série Florale</p>
+      <p class="col-count">6 œuvres</p>
+    </div>
+  </div>
+  <div class="col-panel">
+    <div class="col-content">
+      <p class="col-name">Série Typographique</p>
+      <p class="col-count">8 œuvres</p>
+    </div>
+  </div>
+  <div class="col-panel">
+    <div class="col-content">
+      <p class="col-name">Versets du Coran</p>
+      <p class="col-count">10 œuvres</p>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div>
+    <h2 class="newsletter-title reveal">Rejoignez<br>la <em>famille</em><br>Nanaya.</h2>
+  </div>
+  <div>
+    <p class="newsletter-body reveal">Soyez la première informée des nouvelles créations, des éditions limitées et des coulisses du studio.</p>
+    <div class="newsletter-form reveal reveal-delay-1">
+      <input type="email" placeholder="Votre adresse email" />
+      <button>S'inscrire →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand">Nanaya</p>
+      <p class="footer-tagline">Art islamique moderne pour sublimer votre intérieur et nourrir votre spiritualité.</p>
+    </div>
+    <div>
+      <p class="footer-col-title">Boutique</p>
+      <ul class="footer-links">
+        <li><a href="#">Toutes les œuvres</a></li>
+        <li><a href="#">Série Florale</a></li>
+        <li><a href="#">Série Typo</a></li>
+        <li><a href="#">Versets</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Info</p>
+      <ul class="footer-links">
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Livraison</a></li>
+        <li><a href="#">Retours</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-title">Contact</p>
+      <ul class="footer-links">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="mailto:contact@nanaya.fr">Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Nanaya Studio. Tous droits réservés.</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">TikTok</a>
+      <a href="#">Pinterest</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursor-follower');
+  let mx = 0, my = 0, fx = 0, fy = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animFollower() {
+    fx += (mx - fx) * 0.12;
+    fy += (my - fy) * 0.12;
+    follower.style.left = fx + 'px';
+    follower.style.top = fy + 'px';
+    requestAnimationFrame(animFollower);
+  }
+  animFollower();
+
+  // CART
+  let cart = [];
+  function toggleCart() {
+    document.getElementById('cart-drawer').classList.toggle('open');
+    document.getElementById('cart-overlay').classList.toggle('open');
+  }
+  function closeCart() {
+    document.getElementById('cart-drawer').classList.remove('open');
+    document.getElementById('cart-overlay').classList.remove('open');
+  }
+  function addToCart(name, price) {
+    cart.push({ name, price });
+    renderCart();
+    document.getElementById('cart-drawer').classList.add('open');
+    document.getElementById('cart-overlay').classList.add('open');
+  }
+  function removeFromCart(i) {
+    cart.splice(i, 1);
+    renderCart();
+  }
+  function renderCart() {
+    const body = document.getElementById('cart-body');
+    const count = document.getElementById('cart-count');
+    const total = document.getElementById('cart-total');
+    count.textContent = cart.length;
+    if (cart.length === 0) {
+      body.innerHTML = '<p class="cart-empty">Votre panier est vide</p>';
+      total.textContent = '0 €';
+      return;
+    }
+    const sum = cart.reduce((a, b) => a + b.price, 0);
+    total.textContent = sum + ' €';
+    body.innerHTML = cart.map((item, i) => `
+      <div class="cart-item">
+        <div class="cart-item-img">🖼️</div>
+        <div class="cart-item-info">
+          <p class="cart-item-name">${item.name}</p>
+          <p class="cart-item-size">Impression numérique · A3</p>
+          <p class="cart-item-price">${item.price} €</p>
+        </div>
+        <button class="cart-item-remove" onclick="removeFromCart(${i})">×</button>
+      </div>
+    `).join('');
+  }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+
+  // PARALLAX HERO
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const heroRight = document.querySelector('.hero-right');
+    if (heroRight) heroRight.style.transform = `translateY(${y * 0.3}px)`;
+  });
+
+  // MARQUEE duplicate
+  const track = document.querySelector('.marquee-track');
+  if (track) track.innerHTML += track.innerHTML;
+</script>
+</body>
+</html>
